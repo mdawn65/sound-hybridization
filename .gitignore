@@ -1,0 +1,18 @@
+# Data
+data/
+
+# Model outputs
+outputs/checkpoints/
+outputs/hybrid/
+
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Logs
+*.log

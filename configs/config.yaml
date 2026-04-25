@@ -1,0 +1,53 @@
+audio:
+  sample_rate: 22050
+  mono: true
+  target_length_sec: 2.0          # source clips padded/trimmed to this
+  dict_atom_length_sec: 0.05      # dictionary atoms shorter than target
+  dict_hop_sec: 1.0               # hop between atoms sampled from each TinySOL note
+  hop_length: 512
+  n_fft: 2048
+  n_mels: 128
+  n_mfcc: 40
+
+data:
+  raw_dir: data/raw
+  dict_dir: data/dictionaries
+  processed_dir: data/processed
+  categories:
+    - instruments                  # TinySOL_2020 (all 12 instruments, 1532 files)
+
+augmentation:
+  time_stretch_ratios: [0.75, 1.0, 1.25, 1.5]
+  pitch_shift_steps: [-2, 0, 2]   # semitones
+  noise_snr_db: 20                # SNR for noise injection
+
+vae:
+  input_type: mel                 # "mel" or "mfcc" or "waveform"
+  latent_dim: 128
+  encoder_channels: [32, 64, 128, 256]
+  decoder_channels: [256, 128, 64, 32]
+  beta_start: 0.0                 # KL annealing: start weight
+  beta_end: 1.0                   # KL annealing: end weight
+  beta_anneal_epochs: 50
+
+training:
+  batch_size: 32
+  learning_rate: 0.0003
+  epochs: 200
+  checkpoint_every: 10
+  checkpoint_dir: outputs/checkpoints
+  reconstruction_threshold: 0.05  # MSE below this = converged
+
+maple:
+  n_atoms: 50                     # atoms to use in decomposition
+  n_iterations: 100
+  cache_dir: outputs/maple_cache
+
+generation:
+  output_dir: outputs/hybrid
+  interpolation_steps: 10         # steps between source and target z
+
+evaluation:
+  clap_model: "630k-audioset-best"
+  output_dir: outputs/evaluation
+  listening_test_n: 20            # number of examples for human eval
